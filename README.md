@@ -15,11 +15,11 @@ Công cụ kiểm tra chữ ký của VNG và SHA-256 của tệp nguồn trư�
 ## Cài đặt và mở Zalo
 
 1. Tải mã nguồn từ **Code → Download ZIP** trên GitHub rồi giải nén. Cài Zalo bản chính thức và gắn ổ muốn dùng, ví dụ ổ `DATA`.
-2. Mở `Zalo-Data.command`, chọn **1. Tạo hoặc cập nhật bản vá** và nhập đường dẫn khi được hỏi.
+2. Mở `Zalo-Data.command`. Nếu máy thiếu Command Line Tools, bấm **Install** trong hộp thoại của macOS và xác nhận theo yêu cầu của Apple. Giữ cửa sổ Terminal mở, script sẽ tự tiếp tục khi cài xong. Sau đó chọn **1. Tạo hoặc cập nhật bản vá** và nhập đường dẫn khi được hỏi. [Hướng dẫn của Apple](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/)
 3. Trong Finder, chọn **Go → Go to Folder** (`⌘⇧G`) và mở thư mục `.zalo-data-patcher` trên ổ đã chọn, ví dụ `/Volumes/DATA/.zalo-data-patcher`. Mở **Mở Zalo DATA.app** hoặc kéo launcher vào Dock. Thoát Zalo gốc trước khi mở bản vá.
 4. Đăng nhập trong bản vá. Lần cài đầu tạo hồ sơ trống. Lịch sử có sẵn phụ thuộc vào tính năng đồng bộ hoặc khôi phục của Zalo.
 
-Nếu macOS chưa có Command Line Tools, chạy `xcode-select --install`. Nếu Finder không chạy được file `.command` đã tải, mở Terminal tại thư mục vừa giải nén và dùng lệnh sau. Đổi đường dẫn theo máy của bạn.
+Nếu Finder không chạy được file `.command` đã tải, mở Terminal tại thư mục vừa giải nén và dùng lệnh sau. Đổi đường dẫn theo máy của bạn.
 
 ```sh
 zsh ./Zalo-Data.command install /Applications/Zalo.app /Volumes/DATA

@@ -1,10 +1,44 @@
 #!/bin/zsh
 set -eu
 script="${0:A:h}/src/patcher.py"
-if ! /usr/bin/xcode-select -p >/dev/null 2>&1; then
-  print -u2 'Cần Xcode Command Line Tools. Chạy xcode-select --install rồi thử lại.'
-  exit 1
-fi
+
+have_tools() {
+  /usr/bin/xcode-select -p >/dev/null 2>&1 &&
+    /usr/bin/xcrun --find python3 >/dev/null 2>&1 &&
+    /usr/bin/xcrun --find swiftc >/dev/null 2>&1
+}
+
+ensure_tools() {
+  if have_tools; then
+    return
+  fi
+  if [[ ! -t 0 ]]; then
+    print -u2 'Hãy mở Zalo-Data.command trong Terminal trên Mac để cài Command Line Tools.'
+    return 1
+  fi
+
+  print 'Đang mở trình cài đặt của Apple. Bấm Install trong hộp thoại macOS.'
+  if ! /usr/bin/xcode-select --install; then
+    if have_tools; then
+      return
+    fi
+    print -u2 'Chưa mở được trình cài đặt. Nếu macOS đang cài công cụ, hãy đợi xong rồi mở lại file này.'
+    return 1
+  fi
+
+  print 'Script sẽ tự tiếp tục khi cài xong. Nếu bạn hủy cài đặt, bấm Ctrl+C để thoát.'
+  local -i deadline=$((SECONDS + 1800))
+  until have_tools; do
+    if (( SECONDS >= deadline )); then
+      print -u2 'Chưa thấy Command Line Tools sau 30 phút. Mở lại file này khi macOS cài xong.'
+      return 1
+    fi
+    /bin/sleep 5
+  done
+  print 'Đã tìm thấy Command Line Tools.'
+}
+
+ensure_tools
 if (( $# )); then
   exec /usr/bin/python3 "$script" "$@"
 fi
