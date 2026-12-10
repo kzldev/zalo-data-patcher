@@ -7,7 +7,7 @@ Tạo một bản Zalo riêng để cảnh báo dung lượng đo ổ đĩa bạ
 | Yêu cầu | Phạm vi |
 | --- | --- |
 | Zalo chính thức | Phiên bản **26.11.10**, build **26.11.10.3400** |
-| macOS | macOS có Xcode Command Line Tools. Xem phạm vi kiểm chứng bên dưới. |
+| macOS | Cần Xcode Command Line Tools. Đã thử trên **macOS 15.1, Apple Silicon**. |
 | Ổ đĩa | Ổ đã gắn, có thể ghi và còn ít nhất **2 GiB** để cài lần đầu. Hồ sơ chat cần thêm dung lượng. |
 
 Công cụ kiểm tra chữ ký của VNG và SHA-256 của tệp nguồn trước khi vá. Khi Zalo phát hành build khác, công cụ sẽ báo chưa hỗ trợ. Launcher tiếp tục mở bản sao đã được cài trên ổ đã chọn.
@@ -16,7 +16,7 @@ Công cụ kiểm tra chữ ký của VNG và SHA-256 của tệp nguồn trư�
 
 1. Tải mã nguồn từ **Code → Download ZIP** trên GitHub rồi giải nén. Cài Zalo bản chính thức và gắn ổ muốn dùng, ví dụ ổ `DATA`.
 2. Mở `Zalo-Data.command`, chọn **1. Tạo hoặc cập nhật bản vá** và nhập đường dẫn khi được hỏi.
-3. Trong Finder, chọn **Go → Go to Folder** (`⌘⇧G`) và dán đường dẫn launcher mà script in ra. Mở launcher hoặc kéo vào Dock. Thoát Zalo gốc trước khi mở bản vá.
+3. Trong Finder, chọn **Go → Go to Folder** (`⌘⇧G`) và mở thư mục `.zalo-data-patcher` trên ổ đã chọn, ví dụ `/Volumes/DATA/.zalo-data-patcher`. Mở **Mở Zalo DATA.app** hoặc kéo launcher vào Dock. Thoát Zalo gốc trước khi mở bản vá.
 4. Đăng nhập trong bản vá. Lần cài đầu tạo hồ sơ trống. Lịch sử có sẵn phụ thuộc vào tính năng đồng bộ hoặc khôi phục của Zalo.
 
 Nếu macOS chưa có Command Line Tools, chạy `xcode-select --install`. Nếu Finder không chạy được file `.command` đã tải, mở Terminal tại thư mục vừa giải nén và dùng lệnh sau. Đổi đường dẫn theo máy của bạn.
@@ -40,6 +40,8 @@ Bản vá, launcher và hồ sơ riêng nằm trong `.zalo-data-patcher` trên �
 Bản sao dùng chữ ký ad hoc được tạo trên máy trong lúc cài. Công cụ giữ cấu hình sandbox của Electron.
 
 ## Kiểm tra và báo lỗi
+
+Bản đầu đã thử tạo và mở cửa sổ Zalo bằng launcher với hồ sơ trống. Luồng quay lại đã được kiểm tra bằng cấu hình mô phỏng hai phiên bản. Việc đăng nhập và đồng bộ hội thoại bằng bộ cài này chưa được kiểm thử.
 
 ```sh
 zsh ./Zalo-Data.command status /Volumes/DATA
