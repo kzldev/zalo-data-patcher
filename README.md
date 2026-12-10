@@ -41,6 +41,8 @@ Bản sao dùng chữ ký ad hoc được tạo trên máy trong lúc cài. Côn
 
 ## Kiểm tra và báo lỗi
 
+Nếu thấy lỗi JavaScript `conversion failure from undefined` ở `bootstrap.js`, chạy lại `Zalo-Data.command` rồi chọn **Tạo hoặc cập nhật bản vá**. Bản sửa chuyển thao tác mở trực tiếp `Zalo DATA.app` sang launcher để nạp đúng hồ sơ. Dùng **Mở Zalo DATA.app** làm lối mở trong Dock.
+
 Bản đầu đã thử tạo và mở cửa sổ Zalo bằng launcher với hồ sơ trống. Luồng quay lại đã được kiểm tra bằng cấu hình mô phỏng hai phiên bản. Việc đăng nhập và đồng bộ hội thoại bằng bộ cài này chưa được kiểm thử.
 
 ```sh

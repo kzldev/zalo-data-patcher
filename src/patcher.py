@@ -20,15 +20,31 @@ COPY_ID = "dev.kzldev.zalodata.copy"
 LAUNCHER_ID = "dev.kzldev.zalodata.launcher"
 VERSION = "26.11.10"
 BUILD = "26.11.10.3400"
-RELEASE = BUILD + "-1"
+RELEASE = BUILD + "-2"
 ASAR_HASH = "9217d0e419c4f2b89033cf23e89073de0052d7417e6e16270afc2d68e31896d2"
 INFO_HASH = "f2333b6a27ba384ea176f71d8bf45f323ae465092921ca51ea121f20912abe1a"
 VENDOR = '=identifier "com.vng.zalo" and anchor apple generic and certificate leaf[subject.OU] = "CVB6BX97VM"'
 DISK_CHECK = rb'let e="";e="/";const\{error:t,result:n\}=([or])\(e\);'
 SET_PROFILE = (
     b"const a=require('electron').app;"
-    b"a.setPath('appData',process.env.ZP);"
-    b"a.setPath('userData',process.env.ZP+'/ZaloData');"
+    b"const paths=require('path');"
+    b"const releaseDir=paths.resolve(process.resourcesPath,'../../..');"
+    b"const profileDir=paths.join(releaseDir,'profile');"
+    b"const homeDir=paths.join(releaseDir,'home');"
+    b"if(process.env.ZP?.normalize()!==profileDir.normalize()||"
+    b"process.env.CFFIXED_USER_HOME?.normalize()!==homeDir.normalize()){"
+    b"const launcher=paths.resolve(releaseDir,'../..','M\\u1edf Zalo DATA.app');"
+    b"if(require('fs').existsSync(launcher)){"
+    b"require('child_process').spawn('/bin/sh',['-c',"
+    b"'i=0; while kill -0 \"$1\" 2>/dev/null; do "
+    b"[ \"$i\" -lt 50 ] || exit 1; i=$((i+1)); /bin/sleep 0.2; done; "
+    b"exec /usr/bin/open \"$2\"','zalo-launcher',String(process.pid),launcher],"
+    b"{detached:true,stdio:'ignore'}).unref();"
+    b"}else{require('electron').dialog.showErrorBox("
+    b"'Zalo DATA','H\\u00e3y m\\u1edf M\\u1edf Zalo DATA.app t\\u1eeb th\\u01b0 m\\u1ee5c .zalo-data-patcher.');}"
+    b"a.exit(0);return;}"
+    b"a.setPath('appData',profileDir);"
+    b"a.setPath('userData',paths.join(profileDir,'ZaloData'));"
 )
 
 
@@ -253,6 +269,11 @@ def state(root):
 
 def build_launcher(root, volume, uuid):
     app = root / "Mở Zalo DATA.app"
+    if app.exists():
+        existing_directory(app)
+        run("/usr/bin/codesign", "--verify", "--strict", "-R",
+            f'=identifier "{LAUNCHER_ID}"', app)
+        return
     source = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix=".launcher-", dir=root) as temporary:
         bundle = Path(temporary) / app.name
@@ -272,8 +293,6 @@ def build_launcher(root, volume, uuid):
             source / "Launcher.swift", "-o", binary)
         run("/usr/bin/codesign", "--force", "--sign", "-", bundle)
         run("/usr/bin/codesign", "--verify", "--strict", bundle)
-        if app.exists():
-            return
         bundle.rename(app)
 
 
